@@ -96,9 +96,14 @@ export default function MessageRow({ sub }: { sub: Submission }) {
                 {/* Message */}
                 <div className="px-6 py-4 border-t border-white/[0.06]">
                   <p className="text-[10px] text-[#5c5d6e] uppercase tracking-[0.14em] mb-2">Message</p>
-                  <p className="text-sm text-[#ececef] leading-relaxed whitespace-pre-line max-h-64 overflow-y-auto">
-                    {sub.message}
-                  </p>
+                  <p className="text-sm text-[#ececef] leading-relaxed whitespace-pre-wrap max-h-64 overflow-y-auto"
+                     dangerouslySetInnerHTML={{
+                       __html: sub.message
+                         .replace(/</g, '&lt;')
+                         .replace(/>/g, '&gt;')
+                         .replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-[#a78bfa] underline decoration-[#a78bfa]/20 hover:text-[#a78bfa]/80">$1</a>')
+                     }}
+                  />
                 </div>
 
                 {/* Footer */}
