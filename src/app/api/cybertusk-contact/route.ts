@@ -4,7 +4,10 @@ import dbConnect from "@/lib/mongodb";
 import FormSubmission from "@/lib/models/FormSubmission";
 
 const company = "CYBERTUSK IT Consultants";
-const sitesOrigin = "https://cybertusk-it-consultants.newfirefly.chatgpt.site";
+const defaultOrigins = [
+  "https://cybertuskcompany.vercel.app",
+  "https://cybertusk-it-consultants.newfirefly.chatgpt.site",
+];
 const maxBodyBytes = 16_384;
 const serviceNames = new Map([
   ["", "Not sure yet"],
@@ -20,7 +23,7 @@ function responseHeaders(request: Request) {
   const origin = request.headers.get("origin");
   const configuredOrigins = (process.env.CYBERTUSK_CONTACT_ORIGINS ?? "").split(",").map((value) => value.trim());
   const isLocal = process.env.NODE_ENV === "development" && origin && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
-  if (!origin || (origin !== sitesOrigin && !configuredOrigins.includes(origin) && !isLocal)) return null;
+  if (!origin || (!defaultOrigins.includes(origin) && !configuredOrigins.includes(origin) && !isLocal)) return null;
   return {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
