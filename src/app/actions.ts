@@ -1,15 +1,18 @@
 'use server'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
+import { createAdminSession, sessionSeconds } from '../lib/admin-session'
 
 export async function login(formData: FormData) {
   const password = formData.get('password')
-  const adminPassword = process.env.ADMIN_PASSWORD || 'admin123'
-  if (password === adminPassword) { // Validates against environment variable
+  const adminPassword = process.env.ADMIN_PASSWORD
+  if (adminPassword && password === adminPassword) {
     const cookieStore = await cookies();
-    cookieStore.set('adminToken', 'supersecretadmin', { 
-      maxAge: 60 * 60 * 24 * 365, // 1 year (logged in for all the time)
+    cookieStore.set('adminToken', await createAdminSession(adminPassword), {
+      maxAge: sessionSeconds,
       httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
       path: '/'
     })
     redirect('/')

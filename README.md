@@ -22,6 +22,13 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Learn More
 
+CyberTusk's public contact form posts to `/api/cybertusk-contact/`. The
+receiver writes to the existing `FormSubmission` collection and labels the
+records **CYBERTUSK IT Consultants**. Set `CYBERTUSK_CONTACT_ORIGINS` to a
+comma-separated list of any additional CyberTusk website origins. The
+CyberTusk Sites origin is accepted by default. Set `ADMIN_PASSWORD` for
+dashboard sign-in and use a test `MONGODB_URI` when testing submissions locally.
+
 To learn more about Next.js, take a look at the following resources:
 
 - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
